@@ -4,7 +4,7 @@
   "description": "Flashback Repository \u2014 personal fan-edit library over thin IPFS media (own the original).",
   "tier": "primary",
   "forge_url": "https://gitlab.com/clevertree/fan-edits.git",
-  "relay_root_commit": "5520889bd9e6d683a3bbc83b47b3950bd00c8dcd",
+  "relay_root_commit": "f380dfccbdf82cbaa749eb13ea3731db7c30bb77",
   "publish_branch": "main",
   "publish_origin": "iad1.relaygateway.net",
   "signing_keys_source": "repo",
@@ -33,5 +33,5 @@
     "fleet_pin_ipfs": false,
     "max_ipfs_bytes": 0
   },
-  "notes": "Thin IPFS catalog only (stubs + manifest). Fleet does not pin or disk-cache feature MKVs — APK/browser pull CIDs from the swarm. Now showing = manual host upload. Board on comments; drafts on dev."
+  "notes": "Thin IPFS catalog only (stubs + manifest). Fleet does not pin or disk-cache feature MKVs \u2014 APK/browser pull CIDs from the swarm. Now showing = manual host upload. Board on comments; drafts on dev. Trust root reset to live main root f380dfc after history rewrite left catalog SHA 5520889 off the tip ancestry."
 }
