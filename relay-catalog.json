@@ -1,7 +1,7 @@
 {
   "repos": {
     "clevertree-chat-comments": {
-      "url": "https://github.com/paradigm-threat/clevertree-chat-comments.git",
+      "url": "https://gitlab.com/clevertree/clevertree-chat-comments.git",
       "relayRootCommit": "6dc354c3b54c3acba1888d9833dc159cea9e41b8",
       "branch": "comments"
     },
