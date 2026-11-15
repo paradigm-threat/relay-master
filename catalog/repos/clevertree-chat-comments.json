@@ -1,0 +1,38 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevertree-chat-comments",
+  "description": "Cleverchat / Paradigm Threat debate SoT — perspectives, pairs, positions, and questions on the comments branch.",
+  "tier": "primary",
+  "forge_url": "https://github.com/paradigm-threat/clevertree-chat-comments.git",
+  "relay_root_commit": "6dc354c3b54c3acba1888d9833dc159cea9e41b8",
+  "publish_branch": "comments",
+  "publish_origin": "iad1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [
+    "api.clevertree.chat"
+  ],
+  "branch_features": {
+    "comments": {
+      "enabled": true,
+      "branch_name": "comments",
+      "path_root": "pages/",
+      "allow_unsigned_commits": true,
+      "require_signed_commits": false,
+      "format": "markdown",
+      "channels": [
+        "general",
+        "5g",
+        "geoengineering",
+        "flock-cameras",
+        "thc-legalization"
+      ]
+    }
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": false,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0
+  },
+  "notes": "Publish branch is comments (entire debate tree). Intake chat host PVC is the live tip; mesh persistence is git push to iad1 after drain when CLEVERTREE_PUBLISH_REMOTES is set. Forge SoT is GitHub paradigm-threat/clevertree-chat-comments until a GitLab mirror exists."
+}

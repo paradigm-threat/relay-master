@@ -1,0 +1,19 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "myproblem-tickets",
+  "description": "MyProblem server-managed ticket tips (anon/session dossiers). Media in object store; Intake/Batch workers enqueue ASR/vision/project.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/myproblem-tickets.git",
+  "relay_root_commit": "9813ce090496d85bc211f658d6ddcca2419e41de",
+  "publish_branch": "main",
+  "publish_origin": "iad1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [],
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": false,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0
+  },
+  "notes": "Draft catalog entry. Add submodule via scripts/add-catalog-submodule.sh after forge push. Hosts: myproblem-intake (IAD) + ephemeral myproblem-batch (SJC A30)."
+}

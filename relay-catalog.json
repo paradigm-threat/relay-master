@@ -1,5 +1,10 @@
 {
   "repos": {
+    "clevertree-chat-comments": {
+      "url": "https://github.com/paradigm-threat/clevertree-chat-comments.git",
+      "relayRootCommit": "6dc354c3b54c3acba1888d9833dc159cea9e41b8",
+      "branch": "comments"
+    },
     "clevertree-site": {
       "url": "https://gitlab.com/clevertree/clevertree-site.git",
       "relayRootCommit": "f6d069dc29cdbfedb33b0b8d6af1b0cbc3866c94",
@@ -18,6 +23,11 @@
     "ff-teaser": {
       "url": "https://gitlab.com/clevertree/ff-teaser.git",
       "relayRootCommit": "a80058f827eb1639dde55daffd35123d394635b7",
+      "branch": "main"
+    },
+    "myproblem-tickets": {
+      "url": "https://gitlab.com/clevertree/myproblem-tickets.git",
+      "relayRootCommit": "9813ce090496d85bc211f658d6ddcca2419e41de",
       "branch": "main"
     },
     "paradigm-threat-files": {

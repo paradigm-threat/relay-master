@@ -29,6 +29,7 @@ Most catalog repos use **`publish_origin: iad1.relaygateway.net`**.
 | **paradigm-threat-timeline** | `main` | [`AGENTS.md`](../../pt/paradigm-threat-timeline/AGENTS.md) |
 | **paradigm-threat-web** | `release` | [`AGENTS.md`](../../pt/paradigm-threat-web/AGENTS.md) |
 | **clevertree-site** | `release` | [`AGENTS.md`](../../clevertree-site/AGENTS.md) |
+| **clevertree-chat-comments** | `comments` | Debate SoT for Cleverchat / PT review rooms |
 | **relay-web-assets** | `release` | [`AGENTS.md`](../relay-web-assets/AGENTS.md) |
 | **ff-story** | `main` | [`AGENTS.md`](../../ff/ff-story/AGENTS.md) |
 | **ff-teaser** | `main` | [`AGENTS.md`](../../ff/ff-teaser/AGENTS.md) |
