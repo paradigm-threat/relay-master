@@ -3,10 +3,10 @@
   "repo": "relay-web-assets",
   "description": "Pre-built embed and WASM CDN trees for Relay parked sites and SSR hydrate.",
   "tier": "hosted",
-  "forge_url": "git://iad1.relaygateway.net:9418/relay-web-assets.git",
+  "forge_url": "git://pub1.relaygateway.net:9418/relay-web-assets.git",
   "relay_root_commit": "9bd8ff72d47be26dcde3c97f475ff7dcef084e40",
   "publish_branch": "release",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "limits": {
     "allow_binary_files": true,

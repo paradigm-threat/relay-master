@@ -1,16 +1,17 @@
 {
   "schema": "relay.catalog-repo.v1",
   "repo": "clevertree-chat-comments",
-  "description": "Cleverchat / Paradigm Threat debate SoT — perspectives, pairs, positions, and questions on the comments branch.",
+  "description": "Cleverchat / Paradigm Threat debate SoT \u2014 perspectives, pairs, positions, and questions on the comments branch.",
   "tier": "primary",
   "forge_url": "https://gitlab.com/clevertree/clevertree-chat-comments.git",
   "relay_root_commit": "6dc354c3b54c3acba1888d9833dc159cea9e41b8",
   "publish_branch": "comments",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [
     "api.clevertree.chat"
   ],
+  "defaultClientHook": "hooks/client/get.jsx",
   "branch_features": {
     "comments": {
       "enabled": true,
@@ -34,5 +35,5 @@
     "fleet_pin_ipfs": false,
     "max_ipfs_bytes": 0
   },
-  "notes": "Publish branch is comments (entire debate tree). Intake chat host PVC is the live tip; mesh persistence is git push to iad1 after drain when CLEVERTREE_PUBLISH_REMOTES is set. Forge mirror: GitLab clevertree/clevertree-chat-comments (fleet catalog apply). GitHub paradigm-threat/clevertree-chat-comments remains a backup remote."
+  "notes": "Publish branch is comments (entire debate tree). Intake chat host PVC is the live tip; mesh persistence is git push to pub1 after drain when CLEVERTREE_PUBLISH_REMOTES is set. Forge mirror: GitLab clevertree/clevertree-chat-comments (fleet catalog apply). GitHub paradigm-threat/clevertree-chat-comments remains a backup remote."
 }

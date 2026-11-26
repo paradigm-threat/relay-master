@@ -6,13 +6,23 @@
   "forge_url": "https://gitlab.com/clevertree/paradigm-threat-files.git",
   "relay_root_commit": "ea1e4eed76ddcbe0825a9dee7c1ad71d651819ef",
   "publish_branch": "main",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [
     "paradigmthreat.net",
     "www.paradigmthreat.net",
     "relay.paradigmthreat.net"
   ],
+  "clientHook": "hooks/client/get.jsx",
+  "ssrCache": {
+    "enabled": true,
+    "repo": "relay-ssr-cache",
+    "prefix": "sites/paradigmthreat.net/",
+    "shellPath": "sites/paradigmthreat.net/_shell.html",
+    "hookAssetsRepo": "relay-web-assets",
+    "hookAssetsBranch": "release",
+    "requirePreReceiveQa": true
+  },
   "limits": {
     "allow_binary_files": true,
     "thin_ipfs_assets": false

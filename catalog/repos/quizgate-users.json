@@ -3,10 +3,10 @@
   "repo": "quizgate-users",
   "description": "QuizGate anonymized per-UUID progress SoT. UUID = capability; batch SI sole tip writer.",
   "tier": "hosted",
-  "forge_url": "git://iad1.relaygateway.net:9418/quizgate-users.git",
+  "forge_url": "git://pub1.relaygateway.net:9418/quizgate-users.git",
   "relay_root_commit": "25cc12a8a94da57da28d8e43c84b5da472fc2f97",
   "publish_branch": "users",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [],
   "limits": {
@@ -15,5 +15,5 @@
     "fleet_pin_ipfs": false,
     "max_ipfs_bytes": 0
   },
-  "notes": "Hosted tip for Intake/batch on api.quizgate.app (Caddy → :8791). Do not list api.quizgate.app in domains[] — that would park HTTP to gateway :8080 instead of Intake."
+  "notes": "Hosted tip for Intake/batch on api.quizgate.app (Caddy \u2192 :8791). Do not list api.quizgate.app in domains[] \u2014 that would park HTTP to gateway :8080 instead of Intake."
 }

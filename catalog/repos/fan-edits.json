@@ -6,12 +6,22 @@
   "forge_url": "https://gitlab.com/clevertree/fan-edits.git",
   "relay_root_commit": "f380dfccbdf82cbaa749eb13ea3731db7c30bb77",
   "publish_branch": "main",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [
     "flashbackrepository.org",
     "www.flashbackrepository.org"
   ],
+  "clientHook": "hooks/client/get.jsx",
+  "ssrCache": {
+    "enabled": true,
+    "repo": "relay-ssr-cache",
+    "prefix": "sites/flashbackrepository.org/",
+    "shellPath": "sites/flashbackrepository.org/_shell.html",
+    "hookAssetsRepo": "relay-web-assets",
+    "hookAssetsBranch": "release",
+    "requirePreReceiveQa": true
+  },
   "branch_features": {
     "comments": {
       "enabled": true,

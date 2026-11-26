@@ -1,0 +1,16 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "relay-ssr-cache",
+  "description": "Pre-rendered HTML fragment cache for parked Hosts (shell + body blobs). Mesh-synced; bake only on the publisher.",
+  "tier": "hosted",
+  "forge_url": "git://pub1.relaygateway.net:9418/relay-ssr-cache.git",
+  "relay_root_commit": "0000000000000000000000000000000000000000",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": false
+  },
+  "notes": "Shared bare for paradigmthreat / flashback / clevertree static SSR. Content repos set ssrCache.prefix under sites/<apex>/. Not a park Host itself."
+}

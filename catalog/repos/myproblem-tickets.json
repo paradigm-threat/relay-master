@@ -6,7 +6,7 @@
   "forge_url": "https://gitlab.com/clevertree/myproblem-tickets.git",
   "relay_root_commit": "9813ce090496d85bc211f658d6ddcca2419e41de",
   "publish_branch": "main",
-  "publish_origin": "iad1.relaygateway.net",
+  "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [],
   "limits": {

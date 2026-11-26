@@ -4,20 +4,20 @@ Shared reference for all repos in **`relay-master/catalog/repos/`**. Each catalo
 
 ---
 
-## Fleet publish pattern (iad1 publish origin)
+## Fleet publish pattern (pub1 publish origin)
 
-Most catalog repos use **`publish_origin: iad1.relaygateway.net`**.
+Most catalog repos use **`publish_origin: pub1.relaygateway.net`**.
 
 | Step | Action |
 |------|--------|
 | 1 | Checkout the catalog **`publish_branch`**. |
-| 2 | **`git push iad1 HEAD:<branch>`** first — server **`update` hook** blocks until mesh peers match or **times out** (failed push = publish failed). |
-| 3 | **`git push gitlab HEAD:<branch>`** (forge backup) after iad1 succeeds. |
-| 4 | Report outcome: **success** if iad1 push exited 0; on failure read `remote: mesh sync failed:` stderr. |
+| 2 | **`git push pub1 HEAD:<branch>`** first — server **`update` hook** blocks until mesh peers match or **times out** (failed push = publish failed). |
+| 3 | **`git push gitlab HEAD:<branch>`** (forge backup) after pub1 succeeds. |
+| 4 | Report outcome: **success** if pub1 push exited 0; on failure read `remote: mesh sync failed:` stderr. |
 
-**Mesh state on failure:** `/opt/relay/state/post_push_sync/<repo>.json` on iad1. Operator debug: `relay-push-and-wait.sh` or `POST /api/sync/mesh/<repo>`.
+**Mesh state on failure:** `/opt/relay/state/post_push_sync/<repo>.json` on pub1. Operator debug: `relay-push-and-wait.sh` or `POST /api/sync/mesh/<repo>`.
 
-**Why iad1 before GitLab:** replica startup sync can pull GitLab while iad1 lags, putting **hkg1/sjc1 ahead of publish origin** until healed. See **paradigm-threat-files** [`docs/GIT_REMOTE_STRATEGY.md`](../../pt/paradigm-threat-files/docs/GIT_REMOTE_STRATEGY.md).
+**Why pub1 before GitLab:** replica startup sync can pull GitLab while pub1 lags, putting **mesh peers ahead of publish origin** until healed. See **paradigm-threat-files** [`docs/GIT_REMOTE_STRATEGY.md`](../../pt/paradigm-threat-files/docs/GIT_REMOTE_STRATEGY.md).
 
 ---
 
