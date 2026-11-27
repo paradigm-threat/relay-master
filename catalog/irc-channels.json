@@ -1,0 +1,76 @@
+{
+  "schema": "relay.irc-channels.v1",
+  "notes": "Master IRC channel inventory (IaC). Ergo ensure-exists on install/rebuild reads this file. Product defaults are also referenced from catalog/repos/*/chat.default_channel. Chat logs are ephemeral and not listed here.",
+  "channels": {
+    "#web": {
+      "kind": "product",
+      "product": "public-web",
+      "repo": null,
+      "title": "Universal Web",
+      "topic": "Clevertree universal lobby — ask anything",
+      "theme": null
+    },
+    "#flashback": {
+      "kind": "product",
+      "repo": "fan-edits",
+      "title": "Flashback Repository",
+      "topic": "Welcome to the Flashback Repository. Ask about a movie you want to watch, or how to watch it — or use the SI panel to browse the movies.",
+      "theme": "repo"
+    },
+    "#pt": {
+      "kind": "product",
+      "repo": "paradigm-threat-files",
+      "title": "Paradigm Threat",
+      "topic": "Paradigm Threat — investigations and discussion",
+      "theme": null
+    },
+    "#mp-general": {
+      "kind": "product",
+      "product": "myproblem",
+      "repo": "myproblem-tickets",
+      "title": "MyProblem general",
+      "topic": "MyProblem general lobby",
+      "theme": null
+    },
+    "#ga-savannah-cat-rescue": {
+      "kind": "product",
+      "product": "myproblem",
+      "repo": "myproblem-tickets",
+      "title": "Savannah Cat Rescue",
+      "topic": "Savannah Cat Rescue collection room",
+      "theme": null
+    },
+    "#songwalker": {
+      "kind": "product",
+      "repo": "songwalker-library",
+      "title": "SongWalker",
+      "topic": "SongWalker product room",
+      "theme": null
+    },
+    "#snesology": {
+      "kind": "product",
+      "repo": "snesology-library",
+      "title": "SNESology",
+      "topic": "SNESology product room",
+      "theme": null
+    },
+    "#logs": {
+      "kind": "ops",
+      "repo": null,
+      "title": "Fleet logs",
+      "topic": "Relay fleet journal / logs"
+    },
+    "#relay": {
+      "kind": "ops",
+      "repo": null,
+      "title": "Relay ops",
+      "topic": "Relay operations"
+    },
+    "#relay-stats": {
+      "kind": "ops",
+      "repo": null,
+      "title": "Relay stats",
+      "topic": "Relay statistics"
+    }
+  }
+}

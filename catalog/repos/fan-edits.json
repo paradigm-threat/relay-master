@@ -13,6 +13,12 @@
     "www.flashbackrepository.org"
   ],
   "clientHook": "hooks/client/get.jsx",
+  "chat": {
+    "default_channel": "#flashback",
+    "theme_path": "hooks/client/chat-theme/",
+    "lobby_playlist_path": "hooks/client/lobby/lobby.playlist.json",
+    "si_markdown_path": "hooks/client/si/panel.md"
+  },
   "ssrCache": {
     "enabled": true,
     "repo": "relay-ssr-cache",
