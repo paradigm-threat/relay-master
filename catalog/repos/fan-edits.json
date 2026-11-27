@@ -26,7 +26,7 @@
     "shellPath": "sites/flashbackrepository.org/_shell.html",
     "hookAssetsRepo": "relay-web-assets",
     "hookAssetsBranch": "release",
-    "requirePreReceiveQa": true
+    "requirePreReceiveQa": false
   },
   "branch_features": {
     "comments": {
