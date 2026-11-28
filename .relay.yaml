@@ -1,18 +1,18 @@
 git:
   notifyMode: next
   origins:
-    - name: iad1
+    - name: pub1
       kind: relay
-      host: iad1.relaygateway.net
+      host: pub1.relaygateway.net
       fetch: true
       notify: true
-    - name: sjc1
+    - name: mesh1
       kind: relay
-      host: sjc1.relaygateway.net
+      host: mesh1.relaygateway.net
       notify: true
-    - name: hkg1
+    - name: mesh2
       kind: relay
-      host: hkg1.relaygateway.net
+      host: mesh2.relaygateway.net
       notify: true
   branchRules:
     branches:
