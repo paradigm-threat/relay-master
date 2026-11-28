@@ -15,6 +15,16 @@
 #   (default: same as RELAY_CATALOG_CLONE_DEPTH). 0 / empty = full fetch.
 # RELAY_CATALOG_AUTO_DEEPEN: if a shallow mirror lacks relayRootCommit, one
 #   fetch --deepen N (default 256).
+#
+# Mesh-safe sync rules (publish_origin split-brain hardening):
+#   * A repo whose catalog/repos/<slug>.json sets publish_origin to ANOTHER node is a replica copy:
+#     it is fetched ONLY from git://<publish_origin>:RELAY_GIT_PORT/<slug>.git (fast-forward only) and
+#     never from the forge, so a forge that is ahead of / diverged from the publisher cannot fork the mesh.
+#     (A brand-new bare is cloned from the publisher first; the forge is only a last-resort fallback.)
+#   * The publisher (publish_origin == this node) and repos with no publish_origin fetch the forge with
+#     fast-forward-only refspecs — a non-ff ref is reported and skipped, never force-rewound.
+#   RELAY_PUBLIC_HOSTNAME / RELAY_NODE_FQDN  this node FQDN (publish_origin comparison)
+#   RELAY_GIT_PORT                           git:// daemon port (default 9418)
 set -euo pipefail
 export GIT_TERMINAL_PROMPT=0
 
@@ -27,6 +37,8 @@ if [[ ! -f .gitmodules ]]; then
 fi
 
 RELAY_REPO_PATH="${RELAY_REPO_PATH:-${RELAY_DATA:-/opt/relay/data}}"
+SELF_FQDN="${RELAY_PUBLIC_HOSTNAME:-${RELAY_NODE_FQDN:-}}"
+GIT_PORT="${RELAY_GIT_PORT:-9418}"
 EMIT_YAML=0
 WRITE_YAML_PATH=""
 RELAY_SERVER_ID=""
@@ -76,6 +88,13 @@ mkdir -p "$RELAY_REPO_PATH"
 list_submodule_names() {
   git config --file .gitmodules --name-only --get-regexp '^submodule\..*\.path$' \
     | sed -n 's/^submodule\.\(.*\)\.path$/\1/p' | sort -u
+}
+
+# publish_origin FQDN (port stripped) for a catalog slug, or empty.
+publish_origin_for() {
+  local f="${ROOT}/catalog/repos/$1.json"
+  [[ -f "$f" ]] && command -v jq >/dev/null 2>&1 || return 0
+  jq -r '.publish_origin // empty' "$f" | sed 's/:.*$//'
 }
 
 bare_is_shallow() {
@@ -239,27 +258,46 @@ while IFS= read -r name; do
   existed=0
   [[ -d "$bare" ]] && existed=1
 
+  origin="$(publish_origin_for "$slug")"
+  replica_of=""
+  if [[ -n "$origin" && -n "$SELF_FQDN" && "${origin,,}" != "${SELF_FQDN,,}" ]]; then
+    replica_of="$origin"
+  fi
+  peer_url=""
+  [[ -n "$replica_of" ]] && peer_url="git://${replica_of}:${GIT_PORT}/${slug}.git"
+
   if [[ ! -d "$bare" ]]; then
-    echo "sync-relay-catalog: cloning $slug -> $bare (depth=${clone_depth})"
-    if [[ -n "$clone_depth" && "$clone_depth" != "0" ]]; then
-      git clone --bare --depth "$clone_depth" "$url" "$bare"
+    if [[ -n "$peer_url" ]] && git clone --bare "$peer_url" "$bare" 2>/dev/null; then
+      echo "sync-relay-catalog: cloned $slug from publisher $replica_of"
     else
-      git clone --bare "$url" "$bare"
+      [[ -n "$peer_url" ]] && echo "sync-relay-catalog: WARN: publisher clone of $slug failed; falling back to forge" >&2
+      echo "sync-relay-catalog: cloning $slug -> $bare (depth=${clone_depth})"
+      if [[ -n "$clone_depth" && "$clone_depth" != "0" ]]; then
+        git clone --bare --depth "$clone_depth" "$url" "$bare"
+      else
+        git clone --bare "$url" "$bare"
+      fi
+    fi
+  elif [[ -n "$replica_of" ]]; then
+    # Replica of another node's publish_origin: publisher is the single source of truth (ff-only).
+    echo "sync-relay-catalog: fetching $slug from publisher $replica_of (ff-only; forge skipped)"
+    if ! timeout "${RELAY_PEER_FETCH_TIMEOUT_SECS:-30}s" git --git-dir="$bare" fetch "$peer_url" 'refs/heads/*:refs/heads/*' --prune; then
+      echo "sync-relay-catalog: WARN: fetch $slug from $replica_of failed or non-ff (keeping existing bare)" >&2
     fi
   else
-    echo "sync-relay-catalog: fetching $slug"
+    echo "sync-relay-catalog: fetching $slug (forge, ff-only)"
     if git --git-dir="$bare" remote get-url origin >/dev/null 2>&1; then
       git --git-dir="$bare" remote set-url origin "$url"
     else
       git --git-dir="$bare" remote add origin "$url"
     fi
     if bare_is_shallow "$bare" && [[ -n "$fetch_depth" && "$fetch_depth" != "0" ]]; then
-      if ! git --git-dir="$bare" fetch origin "+refs/heads/*:refs/heads/*" --prune --depth "$fetch_depth"; then
-        echo "sync-relay-catalog: WARN: fetch $slug failed (keeping existing bare; peer fetch may fill)" >&2
+      if ! git --git-dir="$bare" fetch origin "refs/heads/*:refs/heads/*" --prune --depth "$fetch_depth"; then
+        echo "sync-relay-catalog: WARN: fetch $slug failed or non-ff (keeping existing bare; peer fetch may fill)" >&2
       fi
     else
-      if ! git --git-dir="$bare" fetch origin "+refs/heads/*:refs/heads/*" --prune; then
-        echo "sync-relay-catalog: WARN: fetch $slug failed (keeping existing bare; peer fetch may fill)" >&2
+      if ! git --git-dir="$bare" fetch origin "refs/heads/*:refs/heads/*" --prune; then
+        echo "sync-relay-catalog: WARN: fetch $slug failed or non-ff (keeping existing bare; peer fetch may fill)" >&2
       fi
     fi
   fi
@@ -268,7 +306,11 @@ while IFS= read -r name; do
     if bare_is_shallow "$bare"; then
       echo "sync-relay-catalog: deepening shallow mirror for $slug (reach relayRootCommit)..." >&2
       deepen="${RELAY_CATALOG_AUTO_DEEPEN:-256}"
-      git --git-dir="$bare" fetch origin "+refs/heads/*:refs/heads/*" --prune --deepen="$deepen" || true
+      if [[ -n "$replica_of" ]]; then
+        git --git-dir="$bare" fetch "$peer_url" "refs/heads/*:refs/heads/*" --prune --deepen="$deepen" || true
+      else
+        git --git-dir="$bare" fetch origin "refs/heads/*:refs/heads/*" --prune --deepen="$deepen" || true
+      fi
     fi
     if ! verify_root "$bare" "$root" "$branch"; then
       if [[ "$existed" == "1" ]]; then
