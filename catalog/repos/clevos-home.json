@@ -9,7 +9,9 @@
   "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [
-    "clevos.relaygateway.net"
+    "clevos.relaygateway.net",
+    "clevos.app",
+    "www.clevos.app"
   ],
   "clientHook": "hooks/client/get.jsx"
 }
