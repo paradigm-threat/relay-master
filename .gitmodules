@@ -42,3 +42,8 @@
 	url = git@gitlab.com:clevertree/fan-edits.git
 	relayRootCommit = f380dfccbdf82cbaa749eb13ea3731db7c30bb77
 	branch = main
+[submodule "clevos-home"]
+	path = repos/clevos-home
+	url = https://gitlab.com/clevertree/clevos-home.git
+	relayRootCommit = da3338b2947fce42cc5fb4beb0d60acc9c968423
+	branch = main

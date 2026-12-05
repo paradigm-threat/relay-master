@@ -1,0 +1,15 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-home",
+  "description": "clevos \u2014 CleverScript OS home (icon launcher).",
+  "tier": "primary",
+  "forge_url": "https://gitlab.com/clevertree/clevos-home.git",
+  "relay_root_commit": "da3338b2947fce42cc5fb4beb0d60acc9c968423",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [
+    "clevos.relaygateway.net"
+  ],
+  "clientHook": "hooks/client/get.jsx"
+}
