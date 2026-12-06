@@ -1,0 +1,21 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-music",
+  "description": "ClevOS music catalog. Plaintext track links only. Audio stays on disk, Bunny, or IPFS.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-music.git",
+  "relay_root_commit": "df4fa9f47a4f392c1f8bea7df839543244b47cc2",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": true,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 100000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 262144
+  },
+  "notes": "Local mirror of the relay-master catalog row. Fleet does not pin audio. File mirror for this machine is http://127.0.0.1:8091."
+}
