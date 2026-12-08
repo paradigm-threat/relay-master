@@ -1,0 +1,21 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevertree-chat-site",
+  "description": "Clevertree Chat marketing site parked on Relay; moved off Vercel Hobby CDN.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevertree-chat-site.git",
+  "relay_root_commit": "8f2f15182879701af3398c30d444e21ea4a1500c",
+  "publish_branch": "park",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [
+    "clevertree.chat",
+    "www.clevertree.chat"
+  ],
+  "clientHook": "hooks/client/get.jsx",
+  "limits": {
+    "allow_binary_files": true,
+    "thin_ipfs_assets": false
+  },
+  "notes": "Marketing apex on pub1 park tip. api.clevertree.chat remains chat-host for API/WS/MCP/fronts."
+}
