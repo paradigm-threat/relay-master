@@ -1,0 +1,21 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "snesology-site",
+  "description": "SNESology static site (Vite) parked on Relay; moved off Vercel Hobby CDN.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/snesology-site.git",
+  "relay_root_commit": "b45e254eaa332a8eb0c04adb9d54ce7498f91215",
+  "publish_branch": "park",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [
+    "snesology.org",
+    "www.snesology.org"
+  ],
+  "clientHook": "hooks/client/get.jsx",
+  "limits": {
+    "allow_binary_files": true,
+    "thin_ipfs_assets": false
+  },
+  "notes": "Static Vite park tip on branch park (pub1 publish_origin). Forge may keep unrelated master/main history."
+}

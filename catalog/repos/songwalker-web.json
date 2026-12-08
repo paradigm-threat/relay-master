@@ -1,0 +1,21 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "songwalker-web",
+  "description": "SongWalker static site (Vite) parked on Relay; moved off Vercel Hobby CDN.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/songwalker-web.git",
+  "relay_root_commit": "67c5e64af78fd4e123db4eb78f82cb54f25a42b2",
+  "publish_branch": "park",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "domains": [
+    "songwalker.net",
+    "www.songwalker.net"
+  ],
+  "clientHook": "hooks/client/get.jsx",
+  "limits": {
+    "allow_binary_files": true,
+    "thin_ipfs_assets": false
+  },
+  "notes": "Static Vite park tip on branch park (pub1 publish_origin). Forge may keep unrelated master/main history."
+}

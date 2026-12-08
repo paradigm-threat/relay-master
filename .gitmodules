@@ -47,3 +47,14 @@
 	url = https://gitlab.com/clevertree/clevos-home.git
 	relayRootCommit = da3338b2947fce42cc5fb4beb0d60acc9c968423
 	branch = main
+
+[submodule "songwalker-web"]
+	path = repos/songwalker-web
+	url = https://gitlab.com/clevertree/songwalker-web.git
+	relayRootCommit = 67c5e64af78fd4e123db4eb78f82cb54f25a42b2
+	branch = park
+[submodule "snesology-site"]
+	path = repos/snesology-site
+	url = https://gitlab.com/clevertree/snesology-site.git
+	relayRootCommit = b45e254eaa332a8eb0c04adb9d54ce7498f91215
+	branch = park
