@@ -8,6 +8,11 @@
   "publish_branch": "main",
   "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "si_markdown_path": "hooks/client/si/panel.md",
+    "site_origin": "http://clevos-music.localhost:8088"
+  },
   "limits": {
     "allow_binary_files": false,
     "thin_ipfs_assets": true,

@@ -1,0 +1,25 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-music-taste",
+  "description": "ClevOS music taste. Public playlists, thumbs, star ratings and text reviews keyed by <repo>:<id> track refs, plus The Filter profiles. Private playlists stay on the device.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-music-taste.git",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "site_origin": "http://clevos-music-taste.localhost:8088"
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": false,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 200000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 262144
+  },
+  "notes": "User writes go through POST /api/mcp/clevos-music-taste (gateway is the sole committer, one commit per user per hour). Everything here is public.",
+  "relay_root_commit": "7f235188e9715d6c60666198fc60bafd784a56b6"
+}
