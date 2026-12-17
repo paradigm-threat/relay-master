@@ -20,6 +20,11 @@
       "relayRootCommit": "da3338b2947fce42cc5fb4beb0d60acc9c968423",
       "branch": "main"
     },
+    "clevos-movies": {
+      "url": "https://gitlab.com/clevertree/clevos-movies.git",
+      "relayRootCommit": "e7c64257b0479d2b03d5e973cf78f1eed1bb0e91",
+      "branch": "main"
+    },
     "clevos-music": {
       "url": "https://gitlab.com/clevertree/clevos-music.git",
       "relayRootCommit": "df4fa9f47a4f392c1f8bea7df839543244b47cc2",
@@ -33,6 +38,11 @@
     "clevos-ocremix": {
       "url": "https://gitlab.com/clevertree/clevos-ocremix.git",
       "relayRootCommit": "2ef356191a8ae8bba5db410c233977e367081a8d",
+      "branch": "main"
+    },
+    "clevos-vgm": {
+      "url": "https://gitlab.com/clevertree/clevos-vgm.git",
+      "relayRootCommit": "cacb9d5379e36da634701edbcf768bc0249970b9",
       "branch": "main"
     },
     "fan-edits": {
