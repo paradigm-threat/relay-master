@@ -1,0 +1,25 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-vgm",
+  "description": "ClevOS video game rendered / original soundtrack catalog. Plaintext track links only. Audio stays on disk, Bunny, or YouTube.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-vgm.git",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "site_origin": "http://clevos-vgm.localhost:8088"
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": true,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 100000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 262144
+  },
+  "notes": "VGM/OST audio uses the shared clevos-music Bunny zone. Browse merges into clevos-music at publish. Not OC ReMix.",
+  "relay_root_commit": "cacb9d5379e36da634701edbcf768bc0249970b9"
+}
