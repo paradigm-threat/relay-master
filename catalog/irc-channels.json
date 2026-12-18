@@ -47,6 +47,14 @@
       "topic": "SongWalker product room",
       "theme": null
     },
+    "#clevos-music": {
+      "kind": "product",
+      "listed": false,
+      "repo": "clevos-music",
+      "title": "ClevOS Music",
+      "topic": "What the host is playing, one song at a time. People on this LAN may join and type. The host acts only on the requests its rules allow.",
+      "theme": "repo"
+    },
     "#snesology": {
       "kind": "product",
       "repo": "snesology-library",
