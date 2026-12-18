@@ -64,7 +64,9 @@
       "kind": "ops",
       "repo": null,
       "title": "Relay ops",
-      "topic": "Relay operations"
+      "topic": "Relay operations",
+      "guest_read": true,
+      "modes": "+nm-i"
     },
     "#relay-stats": {
       "kind": "ops",

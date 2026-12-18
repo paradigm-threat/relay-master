@@ -1,0 +1,17 @@
+{
+  "schema": "relay.permissions.v1",
+  "notes": "Single source of truth for user permissions (IaC). Keys are canonical Ergo SASL accounts. fleet.read is implied for everyone, including anonymous. Inbox domains default to every parked domain in catalog/repos when omitted.",
+  "users": {
+    "clevertree": {
+      "grants": ["fleet.read", "fleet.manage"],
+      "mcp_role": "admin",
+      "inboxes": [
+        {
+          "catch_all": true,
+          "domains": ["*"],
+          "notify_irc_dm": true
+        }
+      ]
+    }
+  }
+}

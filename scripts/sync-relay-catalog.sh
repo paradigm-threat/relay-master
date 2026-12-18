@@ -85,6 +85,39 @@ done
 
 mkdir -p "$RELAY_REPO_PATH"
 
+# Validate catalog/permissions.json (single source of user grants + inbox assignments).
+validate_permissions() {
+  local f="${ROOT}/catalog/permissions.json"
+  [[ -f "$f" ]] || return 0
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "sync-relay-catalog: jq missing; skipping permissions.json validation" >&2
+    return 0
+  fi
+  if ! jq -e '.schema == "relay.permissions.v1" and (.users | type == "object")' "$f" >/dev/null; then
+    echo "sync-relay-catalog: invalid catalog/permissions.json (schema/users)" >&2
+    exit 1
+  fi
+  local dup
+  dup="$(jq -r '.users | keys[] | ascii_downcase' "$f" | sort | uniq -d)"
+  if [[ -n "$dup" ]]; then
+    echo "sync-relay-catalog: duplicate accounts in permissions.json: $dup" >&2
+    exit 1
+  fi
+  local bad
+  bad="$(jq -r '.users | to_entries[] | select((.value.grants // []) | type != "array") | .key' "$f")"
+  if [[ -n "$bad" ]]; then
+    echo "sync-relay-catalog: grants must be an array for: $bad" >&2
+    exit 1
+  fi
+  local addr_dup
+  addr_dup="$(jq -r '[.users[] | (.inboxes // [])[] | (.addresses // [])[] | ascii_downcase] | group_by(.) | map(select(length > 1) | .[0]) | .[]' "$f")"
+  if [[ -n "$addr_dup" ]]; then
+    echo "sync-relay-catalog: inbox address assigned to multiple accounts: $addr_dup" >&2
+    exit 1
+  fi
+}
+validate_permissions
+
 list_submodule_names() {
   git config --file .gitmodules --name-only --get-regexp '^submodule\..*\.path$' \
     | sed -n 's/^submodule\.\(.*\)\.path$/\1/p' | sort -u
