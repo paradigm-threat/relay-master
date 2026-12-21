@@ -99,6 +99,33 @@
       "tools": [
         "add_track"
       ]
+    },
+    "myproblem-public": {
+      "authority": "myproblem-intake",
+      "endpoint": "https://intake.myproblem.app/mcp",
+      "authentication": "anonymous",
+      "aliases": [
+        "https://myproblem.app/api/mcp"
+      ],
+      "product_url": "https://myproblem.app/",
+      "repository": "myproblem",
+      "tools": [
+        "list_public_posts"
+      ]
+    },
+    "myproblem-ticket-write": {
+      "authority": "myproblem-intake",
+      "endpoint": "https://intake.myproblem.app/mcp",
+      "authentication": "passkey-approval",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "audience": "myproblem-intake",
+      "repository": "myproblem-tickets",
+      "subject": "service:myproblem-ticket-write",
+      "label": "MyProblem draft ticket writer",
+      "scope": "myproblem.tickets.write",
+      "tools": [
+        "create_draft_ticket"
+      ]
     }
   }
 }
