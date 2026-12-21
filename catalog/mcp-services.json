@@ -1,0 +1,104 @@
+{
+  "schema": "relay.mcp-services.v1",
+  "services": {
+    "clevertree-curation": {
+      "authority": "clevertree-chat",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "irc-approval",
+      "aliases": [
+        "https://api.clevertree.chat/api/mcp",
+        "https://api.clevertree.chat/api/mcp/clevos-os"
+      ]
+    },
+    "quizgate": {
+      "authority": "quizgate-intake",
+      "endpoint": "https://api.quizgate.app/mcp",
+      "authentication": "linked-family",
+      "scope": "quizgate.family"
+    },
+    "clevos-os": {
+      "authority": "relay-gateway",
+      "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-os",
+      "authentication": "device",
+      "aliases": [
+        "https://clevos.app/api/mcp/clevos-os"
+      ]
+    },
+    "grokbot-inbox": {
+      "authority": "clevertree-chat",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:grokbot-inbox",
+      "label": "Grokbot Inbox",
+      "scope": "inbox.triage.read",
+      "tools": [
+        "inbox_triage_list",
+        "inbox_triage_preview"
+      ]
+    },
+    "grokbot-mailbox": {
+      "authority": "clevertree-chat",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:grokbot-mailbox",
+      "label": "Grokbot Mailbox",
+      "scope": "inbox.mail.read",
+      "tools": [
+        "inbox_mail_list",
+        "inbox_mail_preview"
+      ]
+    },
+    "clevertree-inbox": {
+      "authority": "clevertree-chat",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:clevertree-inbox",
+      "label": "Clevertree Inbox",
+      "scope": "inbox.mail.read",
+      "tools": [
+        "inbox_mail_list",
+        "inbox_mail_preview"
+      ]
+    },
+    "grokbot-login-coordinator": {
+      "authority": "clevertree-chat",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:grokbot-login-coordinator",
+      "label": "Grokbot Login Coordinator",
+      "scope": "login.request",
+      "tools": [
+        "mcp_login_request",
+        "mcp_login_status"
+      ]
+    },
+    "music-ratings": {
+      "authority": "relay-gateway",
+      "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-music-taste",
+      "authentication": "passkey-approval",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "audience": "clevos-music-taste",
+      "branch": "main",
+      "subject": "service:music-ratings",
+      "label": "Music ratings",
+      "scope": "music.ratings.write",
+      "tools": [
+        "batch_feedback"
+      ]
+    },
+    "music-index": {
+      "authority": "relay-gateway",
+      "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-music",
+      "authentication": "passkey-approval",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "audience": "clevos-music",
+      "branch": "main",
+      "subject": "service:music-index",
+      "label": "Music catalog indexing",
+      "scope": "music.index.write",
+      "tools": [
+        "add_track"
+      ]
+    }
+  }
+}
