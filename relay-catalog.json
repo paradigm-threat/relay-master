@@ -17,7 +17,7 @@
     },
     "clevos-home": {
       "url": "https://gitlab.com/clevertree/clevos-home.git",
-      "relayRootCommit": "da3338b2947fce42cc5fb4beb0d60acc9c968423",
+      "relayRootCommit": "45f16c08528afad4519f2b6d0e0969856dd85807",
       "branch": "main"
     },
     "clevos-movies": {
