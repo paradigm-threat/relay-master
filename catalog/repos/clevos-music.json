@@ -7,6 +7,13 @@
   "relay_root_commit": "df4fa9f47a4f392c1f8bea7df839543244b47cc2",
   "publish_branch": "main",
   "publish_origin": "pub1.relaygateway.net",
+  "access": {
+    "read": "public",
+    "owners": [
+      "clevertree"
+    ],
+    "writers": []
+  },
   "signing_keys_source": "repo",
   "chat": {
     "default_channel": "#clevos-music",
