@@ -102,6 +102,7 @@ Per-repo policy lives under **`catalog/repos/<name>.json`** with a **`tier`**:
 - **`catalog/policy-profiles.json`** — default limits and publish branch per tier.
 - **`relay-catalog.json`** — legacy aggregate; regenerate with **`scripts/build-relay-catalog-json.sh`** after editing `catalog/repos/`.
 - Gateway: **`RELAY_MASTER_CATALOG_PATH`** loads `catalog/repos/` when present ([`relay-gateway/docs/RELAY_CATALOG.md`](../relay-gateway/docs/RELAY_CATALOG.md)).
+- [Product SI rulebook](docs/SI_RULEBOOK.md) defines shared assistant instructions and locates each product's policy.
 
 Submodules in **`.gitmodules`** remain the clone source during transition; catalog records duplicate **`forge_url`** + **`relay_root_commit`** for tooling.
 
