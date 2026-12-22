@@ -100,6 +100,23 @@
         "add_track"
       ]
     },
+    "clevos-voice-assistant-staging": {
+      "authority": "relay-gateway",
+      "authentication": "passkey-approval",
+      "issuer": "https://music-stage.pub1.relaygateway.net/mcp",
+      "endpoint": "https://music-stage.pub1.relaygateway.net/api/mcp/clevos-si-staging",
+      "subject": "service:clevos-voice-assistant-staging",
+      "label": "ClevOS Voice Assistant staging",
+      "audience": "clevos-si-staging",
+      "branch": "assistant-smoke",
+      "scope": "si.staging.smoke.write",
+      "tools": [
+        "record_assistant_smoke"
+      ],
+      "allowed_accounts": [
+        "clevertree"
+      ]
+    },
     "music-import": {
       "authority": "relay-gateway",
       "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-music",
