@@ -9,3 +9,7 @@ Keep product decisions in their existing authorities. Clevertree Chat owns its p
 Update the catalog file first and increment its revision when guidance changes. Review the change with the product owner and add regression cases for new decision rules. Package the reviewed file with an offline consumer or point the consumer at a trusted local catalog checkout. Put the revision in the rendered instructions. Treat examples as test material and keep credentials and private data out of the rulebook.
 
 The model proposes a draft or a handoff. Reviewers approve a specific change. The scoped publisher validates and executes it, then returns a receipt. Passkey pairing and review are separate events. Connectors can use the same rulebook whether they enter through Chat, MCP, or a system assistant.
+
+## MCP distribution
+
+On a Relay issuer with the reader deployed, call public `get_si_rulebook` with no arguments for the schema, revision, common rules, and product IDs. Pass `{"product":"quizgate"}` for the same common rules and the selected profile. Configure the issuer explicitly and use the returned revision for the worker session. For offline use, copy the reviewed catalog file verbatim and check its revision.
