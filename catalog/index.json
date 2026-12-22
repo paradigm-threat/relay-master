@@ -4,5 +4,6 @@
   "repos_glob": "repos/*.json",
   "legacy_aggregate": "relay-catalog.json",
   "policy_profiles": "policy-profiles.json",
-  "permissions": "permissions.json"
+  "permissions": "permissions.json",
+  "si_rulebook": "si-rulebook.json"
 }
