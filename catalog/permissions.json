@@ -9,6 +9,7 @@
         {
           "catch_all": true,
           "domains": ["*"],
+          "access": "write",
           "notify_irc_dm": true
         }
       ]
