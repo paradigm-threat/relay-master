@@ -13,6 +13,10 @@
           "notify_irc_dm": true
         }
       ]
+    },
+    "fleet-auto": {
+      "grants": ["fleet.read", "fleet.manage"],
+      "mcp_role": "admin"
     }
   }
 }
