@@ -33,6 +33,17 @@
           ".svg"
         ]
       }
+    },
+    "media-source-v1": {
+      "tier": "primary",
+      "description": "Text-only music and video source catalogs. Sample payloads are stored outside Git.",
+      "status": "staging",
+      "default_publish_branch": "main",
+      "allow_binary_files": false,
+      "limits": {
+        "max_repo_bytes": 52428800,
+        "repo_size_measure": "unique-uncompressed-reachable-objects"
+      }
     }
   }
 }
