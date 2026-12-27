@@ -1,0 +1,25 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "alena-videos",
+  "description": "YouTube video playlist catalog. Plaintext links only. Video stays on local HD or a signed-link Bunny zone.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/alena-videos.git",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "site_origin": "http://alena-videos.localhost:8088"
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": true,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 100000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 262144
+  },
+  "notes": "Toddler, Baby and Alena Flower Girl playlists. Not merged into music browse.",
+  "relay_root_commit": "a8218e7d2e6896032096d9dcfca4df546283f99b"
+}

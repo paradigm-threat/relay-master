@@ -1,5 +1,10 @@
 {
   "repos": {
+    "alena-videos": {
+      "url": "https://gitlab.com/clevertree/alena-videos.git",
+      "relayRootCommit": "a8218e7d2e6896032096d9dcfca4df546283f99b",
+      "branch": "main"
+    },
     "clevertree-chat-comments": {
       "url": "https://gitlab.com/clevertree/clevertree-chat-comments.git",
       "relayRootCommit": "6dc354c3b54c3acba1888d9833dc159cea9e41b8",
