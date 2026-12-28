@@ -1,0 +1,6 @@
+{
+  "schema": "relay.playback-access.v1",
+  "stations": {
+    "nobiserv-lancast": "clevertree"
+  }
+}
