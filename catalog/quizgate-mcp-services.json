@@ -26,6 +26,10 @@
         "early-ready",
         "first-access",
         "basic-math"
+      ],
+      "approval_factors": [
+        "passkey",
+        "totp"
       ]
     },
     "curriculum-educator": {
