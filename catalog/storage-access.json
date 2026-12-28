@@ -1,0 +1,10 @@
+{
+  "schema": "relay.storage-access.v1",
+  "accounts": {
+    "clevertree": {
+      "always-on": {
+        "private-archive": ["read", "replicate"]
+      }
+    }
+  }
+}
