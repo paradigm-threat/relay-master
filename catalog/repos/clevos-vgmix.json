@@ -1,0 +1,25 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-vgmix",
+  "description": "ClevOS VGMix Archive catalog. Plaintext metadata only. Audio stays in the local archive or at its authorized source.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-vgmix.git",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "site_origin": "http://clevos-vgmix.localhost:8088"
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": true,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 100000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 262144
+  },
+  "notes": "VGMix audio is never uploaded to Bunny. Use local archive copies or separately authorized playback sources.",
+  "relay_root_commit": "c3c0a2e90b0a119ca6d0e40522a259f176f8630c"
+}
