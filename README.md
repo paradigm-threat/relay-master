@@ -119,3 +119,7 @@ Submodules in **`.gitmodules`** remain the clone source during transition; catal
 ### Note: `paradigm-threat-files` and multiple roots
 
 That upstream repository currently has **two root commits** in history merged together. **`relayRootCommit`** is set to the older initial commit (**`3228be89…`**); **`sync-relay-catalog.sh`** checks that this commit is an **ancestor** of **`main`**, which still pins the allowed lineage for unrelated-history attacks.
+
+### MCP service directory
+
+[`catalog/mcp-services.json`](catalog/mcp-services.json) maps service IDs to their canonical endpoints, account authorities, and approved tool sets. Multiple service IDs can share an endpoint. Aliases address the same service and do not add a token audience. Repo-backed writes continue to use the repository catalog and Gateway's publication rules. The file contains public routing and policy data.

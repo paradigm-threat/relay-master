@@ -118,6 +118,22 @@ validate_permissions() {
 }
 validate_permissions
 
+# A shared route can serve multiple scopes. An alias must resolve to one canonical resource.
+if [[ -f catalog/mcp-services.json ]] && command -v jq >/dev/null 2>&1; then
+  jq -e '
+    .schema == "relay.mcp-services.v1" and (.services | type == "object")
+    and all(.services[];
+      (.authority | type == "string") and (.authentication | type == "string")
+      and (.endpoint | strings | startswith("https://"))
+      and all((.aliases // [])[]; strings | startswith("https://")))
+    and ([.services[] as $row | ($row.aliases // [])[] | {alias: ., endpoint: $row.endpoint}]
+      | group_by(.alias) | all(.[]; (map(.endpoint) | unique | length) == 1))
+  ' catalog/mcp-services.json >/dev/null || {
+    echo "sync-relay-catalog: invalid MCP service directory" >&2
+    exit 1
+  }
+fi
+
 list_submodule_names() {
   git config --file .gitmodules --name-only --get-regexp '^submodule\..*\.path$' \
     | sed -n 's/^submodule\.\(.*\)\.path$/\1/p' | sort -u
