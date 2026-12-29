@@ -100,6 +100,24 @@
         "add_track"
       ]
     },
+    "music-song-config": {
+      "authority": "relay-gateway",
+      "authentication": "passkey-approval",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-music",
+      "subject": "service:music-song-config",
+      "label": "Clevertree Music song configuration",
+      "audience": "clevos-music",
+      "branch": "main",
+      "scope": "music.song-config.write",
+      "tools": [
+        "music_song_config_get",
+        "music_song_config_update"
+      ],
+      "allowed_accounts": [
+        "clevertree"
+      ]
+    },
     "music-import": {
       "authority": "relay-gateway",
       "endpoint": "https://pub1.relaygateway.net/api/mcp/clevos-music",
