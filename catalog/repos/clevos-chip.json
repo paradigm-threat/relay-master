@@ -1,0 +1,25 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-chip",
+  "description": "ClevOS chip-music catalog. Plaintext track links to public dump mirrors. Audio stays on those hosts.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-chip.git",
+  "publish_branch": "main",
+  "publish_origin": "pub1.relaygateway.net",
+  "signing_keys_source": "repo",
+  "chat": {
+    "default_channel": "#clevos-music",
+    "site_origin": "http://clevos-chip.localhost:8088"
+  },
+  "limits": {
+    "allow_binary_files": false,
+    "thin_ipfs_assets": true,
+    "fleet_pin_ipfs": false,
+    "max_ipfs_bytes": 0,
+    "max_file_count": 100000,
+    "max_repo_bytes": 104857600,
+    "max_file_bytes": 1048576
+  },
+  "notes": "Chip audio is never uploaded to Bunny. Browse merges into clevos-music at publish.",
+  "relay_root_commit": "ab7fcd2ab0ce636e3dcbf93ff791f774ef33d92b"
+}

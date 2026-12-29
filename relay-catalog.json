@@ -20,6 +20,11 @@
       "relayRootCommit": "f6d069dc29cdbfedb33b0b8d6af1b0cbc3866c94",
       "branch": "release"
     },
+    "clevos-chip": {
+      "url": "https://gitlab.com/clevertree/clevos-chip.git",
+      "relayRootCommit": "ab7fcd2ab0ce636e3dcbf93ff791f774ef33d92b",
+      "branch": "main"
+    },
     "clevos-home": {
       "url": "https://gitlab.com/clevertree/clevos-home.git",
       "relayRootCommit": "45f16c08528afad4519f2b6d0e0969856dd85807",
