@@ -1,0 +1,60 @@
+{
+  "schema": "relay.mcp-services.v1",
+  "services": {
+    "curriculum-curator": {
+      "authority": "clevertree-chat",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:curriculum-curator",
+      "audience": "quizgate-curriculum",
+      "repository": "quizgate",
+      "branch": "curation/mcp",
+      "scope": "curriculum.curator",
+      "tools": [
+        "list_curriculum_questions",
+        "get_curriculum_question",
+        "record_curriculum_decision",
+        "edit_curriculum_question"
+      ],
+      "label": "QuizGate curriculum curator",
+      "allowed_accounts": [
+        "clevertree"
+      ],
+      "packs": [
+        "first-touch",
+        "early-ready",
+        "first-access",
+        "basic-math"
+      ],
+      "approval_factors": [
+        "passkey",
+        "totp"
+      ]
+    },
+    "curriculum-educator": {
+      "authority": "clevertree-chat",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "endpoint": "https://api.clevertree.chat/mcp",
+      "authentication": "passkey-approval",
+      "subject": "service:curriculum-educator",
+      "audience": "quizgate-curriculum",
+      "repository": "quizgate",
+      "branch": "curation/mcp",
+      "scope": "curriculum.educator",
+      "tools": [
+        "list_curriculum_questions",
+        "get_curriculum_question",
+        "record_curriculum_decision"
+      ],
+      "label": "QuizGate curriculum educator",
+      "allowed_accounts": [],
+      "packs": [
+        "first-touch",
+        "early-ready",
+        "first-access",
+        "basic-math"
+      ]
+    }
+  }
+}
