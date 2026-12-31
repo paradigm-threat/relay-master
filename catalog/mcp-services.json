@@ -149,6 +149,28 @@
         "list_public_posts"
       ]
     },
+    "radio-georgia-publish": {
+      "authority": "relay-radio",
+      "issuer": "https://api.clevertree.chat/mcp",
+      "endpoint": "https://pub1.relaygateway.net/radio/source.mp3",
+      "authentication": "passkey-approval",
+      "approval_factors": [
+        "passkey",
+        "totp"
+      ],
+      "audience": "georgia",
+      "station": "georgia",
+      "branch": "main",
+      "subject": "service:radio-georgia-publish",
+      "label": "Publish Georgia Relay Radio",
+      "scope": "radio.station.publish",
+      "tools": [
+        "publish_radio_source"
+      ],
+      "allowed_accounts": [
+        "clevertree"
+      ]
+    },
     "myproblem-ticket-write": {
       "authority": "myproblem-intake",
       "endpoint": "https://intake.myproblem.app/mcp",
