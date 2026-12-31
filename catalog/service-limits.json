@@ -1,0 +1,27 @@
+{
+  "schema": "relay.service-limits.v1",
+  "services": {
+    "inbox-email": {
+      "title": "Email",
+      "service_id": "clevertree-inbox",
+      "storage": "maildir",
+      "smtp_message_limit_bytes": 36700160,
+      "smtp_message_limit_host": "pub1.relaygateway.net",
+      "message_preview_input_limit_bytes": 1048576,
+      "account_quota": "unverified"
+    },
+    "inbox-shares": {
+      "title": "Shares",
+      "service_id": "clevertree-inbox",
+      "storage": "sqlite",
+      "account_limit_bytes": 104857600,
+      "kept_limit_bytes": 20971520,
+      "kept_counts_toward_account_limit": true,
+      "item_limit_per_account": 100,
+      "file_limit_bytes": 5242880,
+      "text_limit_bytes": 65536,
+      "expiry_seconds": 86400,
+      "usage_visibility": "signed-in-account"
+    }
+  }
+}
