@@ -5,5 +5,6 @@
   "legacy_aggregate": "relay-catalog.json",
   "policy_profiles": "policy-profiles.json",
   "permissions": "permissions.json",
-  "si_rulebook": "si-rulebook.json"
+  "si_rulebook": "si-rulebook.json",
+  "service_limits": "service-limits.json"
 }
