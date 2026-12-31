@@ -222,6 +222,47 @@ sync_relay_master_mirror() {
   ensure_bare_symbolic_head "$dest" "$(relay_master_branch_name)"
 }
 
+# A strict repository is fetched into a private bare before any served ref moves.
+sync_signed_history() (
+  local slug="$1" branch="$2" root="$3" source="$4" bare="$5" record="$6"
+  local checker="${RELAY_BRANCH_POLICY_CHECK:-/opt/relay/bin/relay-branch-policy-check}"
+  local stage candidate next old
+  [[ -x "$checker" ]] || { echo "sync-relay-catalog: signed history requires $checker" >&2; exit 1; }
+  jq -e --arg branch "$branch" --arg root "$root" \
+    '.publish_branch == $branch and .relay_root_commit == $root' "$record" >/dev/null || {
+      echo "sync-relay-catalog: signed catalog policy disagrees with submodule pin: $slug" >&2
+      exit 1
+    }
+  stage=$(mktemp -d "${RELAY_REPO_PATH}/.signed-${slug}.XXXXXX")
+  trap 'rm -rf -- "$stage"' EXIT
+  candidate="$stage/candidate.git"
+  timeout "${RELAY_PEER_FETCH_TIMEOUT_SECS:-30}s" \
+    git clone --quiet --bare --single-branch --branch "$branch" --no-tags "$source" "$candidate"
+  "$checker" admit "$candidate" "$ROOT" "$slug"
+  next=$(git --git-dir="$candidate" rev-parse "refs/heads/$branch")
+  if [[ ! -e "$bare" ]]; then
+    mv -T --no-clobber "$candidate" "$bare"
+    [[ ! -e "$candidate" ]] || { echo "sync-relay-catalog: $slug appeared during admission" >&2; exit 1; }
+  else
+    old=$(git --git-dir="$bare" rev-parse --verify "refs/heads/$branch" 2>/dev/null || true)
+    if [[ -n "$old" ]]; then
+      git --git-dir="$candidate" merge-base --is-ancestor "$old" "$next" || {
+        echo "sync-relay-catalog: $slug needs an explicit signed-root cutover" >&2
+        exit 1
+      }
+    else
+      old=0000000000000000000000000000000000000000
+    fi
+    "$checker" admit "$bare" "$ROOT" "$slug"
+    if [[ "$old" != "$next" ]]; then
+      git --git-dir="$bare" fetch --quiet --no-tags "$candidate" "refs/heads/$branch"
+      git --git-dir="$bare" update-ref "refs/heads/$branch" "$next" "$old"
+    fi
+    ensure_bare_symbolic_head "$bare" "$branch"
+  fi
+  echo "sync-relay-catalog: admitted signed $slug at $next"
+)
+
 emit_catalog_repo_stanzas() {
   local repos_dir="${ROOT}/catalog/repos"
   [[ -d "$repos_dir" ]] || return 1
@@ -314,6 +355,17 @@ while IFS= read -r name; do
   fi
   peer_url=""
   [[ -n "$replica_of" ]] && peer_url="git://${replica_of}:${GIT_PORT}/${slug}.git"
+
+  repo_record="${ROOT}/catalog/repos/${slug}.json"
+  if [[ -f "$repo_record" ]]; then
+    signed_flag=$(jq -er 'if .require_signed_history == true then "yes" elif
+      .require_signed_history == null or .require_signed_history == false then "no"
+      else error("invalid require_signed_history") end' "$repo_record")
+    if [[ "$signed_flag" == yes ]]; then
+      sync_signed_history "$slug" "$branch" "$root" "${peer_url:-$url}" "$bare" "$repo_record"
+      continue
+    fi
+  fi
 
   if [[ ! -d "$bare" ]]; then
     if [[ -n "$peer_url" ]] && git clone --bare "$peer_url" "$bare" 2>/dev/null; then
