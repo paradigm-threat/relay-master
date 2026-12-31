@@ -233,15 +233,15 @@ sync_signed_history() (
       echo "sync-relay-catalog: signed catalog policy disagrees with submodule pin: $slug" >&2
       exit 1
     }
-  stage=$(mktemp -d "${RELAY_REPO_PATH}/.signed-${slug}.XXXXXX")
+  stage=$(mktemp -d "${RELAY_REPO_PATH}/.signed-${slug}.XXXXXX") || exit 1
   trap 'rm -rf -- "$stage"' EXIT
   candidate="$stage/candidate.git"
   timeout "${RELAY_PEER_FETCH_TIMEOUT_SECS:-30}s" \
-    git clone --quiet --bare --single-branch --branch "$branch" --no-tags "$source" "$candidate"
-  "$checker" admit "$candidate" "$ROOT" "$slug"
-  next=$(git --git-dir="$candidate" rev-parse "refs/heads/$branch")
+    git clone --quiet --bare --single-branch --branch "$branch" --no-tags "$source" "$candidate" || exit 1
+  "$checker" admit "$candidate" "$ROOT" "$slug" || exit 1
+  next=$(git --git-dir="$candidate" rev-parse "refs/heads/$branch") || exit 1
   if [[ ! -e "$bare" ]]; then
-    mv -T --no-clobber "$candidate" "$bare"
+    mv -T --no-clobber "$candidate" "$bare" || exit 1
     [[ ! -e "$candidate" ]] || { echo "sync-relay-catalog: $slug appeared during admission" >&2; exit 1; }
   else
     old=$(git --git-dir="$bare" rev-parse --verify "refs/heads/$branch" 2>/dev/null || true)
@@ -253,12 +253,12 @@ sync_signed_history() (
     else
       old=0000000000000000000000000000000000000000
     fi
-    "$checker" admit "$bare" "$ROOT" "$slug"
+    "$checker" admit "$bare" "$ROOT" "$slug" || exit 1
     if [[ "$old" != "$next" ]]; then
-      git --git-dir="$bare" fetch --quiet --no-tags "$candidate" "refs/heads/$branch"
-      git --git-dir="$bare" update-ref "refs/heads/$branch" "$next" "$old"
+      git --git-dir="$bare" fetch --quiet --no-tags "$candidate" "refs/heads/$branch" || exit 1
+      git --git-dir="$bare" update-ref "refs/heads/$branch" "$next" "$old" || exit 1
     fi
-    ensure_bare_symbolic_head "$bare" "$branch"
+    ensure_bare_symbolic_head "$bare" "$branch" || exit 1
   fi
   echo "sync-relay-catalog: admitted signed $slug at $next"
 )
