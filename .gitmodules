@@ -4,8 +4,8 @@
 	relayRootCommit = ea1e4eed76ddcbe0825a9dee7c1ad71d651819ef
 [submodule "snesology-library"]
 	path = repos/snesology-library
-	url = https://gitlab.com/clevertree/snesology-library.git
-	relayRootCommit = 440f92051a0a6806da301f59a432c8a7706ff7b7
+	url = https://gitlab.com/clevertree/snesology.git
+	relayRootCommit = 575617a631d00a56561098324bfeb9be4a157e62
 	branch = main
 [submodule "paradigm-threat-timeline"]
 	path = repos/paradigm-threat-timeline
@@ -56,11 +56,11 @@
 [submodule "snesology-site"]
 	path = repos/snesology-site
 	url = https://gitlab.com/clevertree/snesology-site.git
-	relayRootCommit = b45e254eaa332a8eb0c04adb9d54ce7498f91215
-	branch = park
+	relayRootCommit = a15bcadda4a7d6dbb1969119c89b8b568efd78ca
+	branch = master
 
 [submodule "clevertree-chat-site"]
 	path = repos/clevertree-chat-site
 	url = https://gitlab.com/clevertree/clevertree-chat-site.git
 	relayRootCommit = 8f2f15182879701af3398c30d444e21ea4a1500c
-	branch = park
+	branch = main

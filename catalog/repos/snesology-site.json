@@ -4,8 +4,8 @@
   "description": "SNESology static site (Vite) parked on Relay; moved off Vercel Hobby CDN.",
   "tier": "hosted",
   "forge_url": "https://gitlab.com/clevertree/snesology-site.git",
-  "relay_root_commit": "b45e254eaa332a8eb0c04adb9d54ce7498f91215",
-  "publish_branch": "park",
+  "relay_root_commit": "a15bcadda4a7d6dbb1969119c89b8b568efd78ca",
+  "publish_branch": "master",
   "publish_origin": "pub1.relaygateway.net",
   "signing_keys_source": "repo",
   "domains": [
@@ -17,5 +17,5 @@
     "allow_binary_files": true,
     "thin_ipfs_assets": false
   },
-  "notes": "Static Vite park tip on branch park (pub1 publish_origin). Forge may keep unrelated master/main history."
+  "notes": "Publish the Vite source tree on master. Park remains in the repository and is not the published branch."
 }

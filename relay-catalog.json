@@ -50,6 +50,11 @@
       "relayRootCommit": "2ef356191a8ae8bba5db410c233977e367081a8d",
       "branch": "main"
     },
+    "clevos-si-staging": {
+      "url": "https://gitlab.com/clevertree/clevos-si-staging.git",
+      "relayRootCommit": "b3c397fcd2edf0a05df1403ba1d56aa1cb5bf47e",
+      "branch": "assistant-smoke"
+    },
     "clevos-vgmix": {
       "url": "https://gitlab.com/clevertree/clevos-vgmix.git",
       "relayRootCommit": "c3c0a2e90b0a119ca6d0e40522a259f176f8630c",
@@ -91,9 +96,9 @@
       "branch": "main"
     },
     "paradigm-threat-web": {
-      "url": "git://pub1.relaygateway.net:9418/paradigm-threat-web.git",
+      "url": "https://gitlab.com/clevertree/paradigm-threat-web.git",
       "relayRootCommit": "38c0cfc0628d016b4e822defbcecab54f5851ac6",
-      "branch": "release"
+      "branch": "main"
     },
     "quizgate-users": {
       "url": "git://pub1.relaygateway.net:9418/quizgate-users.git",
@@ -111,14 +116,14 @@
       "branch": "release"
     },
     "snesology-library": {
-      "url": "https://gitlab.com/clevertree/snesology-library.git",
-      "relayRootCommit": "440f92051a0a6806da301f59a432c8a7706ff7b7",
+      "url": "https://gitlab.com/clevertree/snesology.git",
+      "relayRootCommit": "575617a631d00a56561098324bfeb9be4a157e62",
       "branch": "main"
     },
     "snesology-site": {
       "url": "https://gitlab.com/clevertree/snesology-site.git",
-      "relayRootCommit": "b45e254eaa332a8eb0c04adb9d54ce7498f91215",
-      "branch": "park"
+      "relayRootCommit": "a15bcadda4a7d6dbb1969119c89b8b568efd78ca",
+      "branch": "master"
     },
     "songwalker-library": {
       "url": "https://gitlab.com/clevertree/songwalker-library.git",

@@ -3,9 +3,10 @@
   "repo": "snesology-library",
   "description": "Sample library of authentic Super Nintendo sound fonts for SNESology, the SongWalker-powered retro composer.",
   "tier": "primary",
-  "forge_url": "https://gitlab.com/clevertree/snesology-library.git",
-  "relay_root_commit": "440f92051a0a6806da301f59a432c8a7706ff7b7",
+  "forge_url": "https://gitlab.com/clevertree/snesology.git",
+  "relay_root_commit": "575617a631d00a56561098324bfeb9be4a157e62",
   "publish_branch": "main",
   "publish_origin": "pub1.relaygateway.net",
-  "signing_keys_source": "repo"
+  "signing_keys_source": "repo",
+  "notes": "Full SNES sample library. GitLab project is clevertree/snesology. GitLab clevertree/snesology-library remains the catalog stub and is not this repository."
 }
