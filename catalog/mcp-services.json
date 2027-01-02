@@ -128,7 +128,9 @@
       "subject": "service:music-import",
       "label": "Import tracks into Clevertree Music",
       "scope": "music.import.write",
-      "allowed_accounts": ["clevertree"],
+      "allowed_accounts": [
+        "clevertree"
+      ],
       "tools": [
         "music_import_sources",
         "music_import_prepare",
@@ -183,6 +185,23 @@
       "scope": "myproblem.tickets.write",
       "tools": [
         "create_draft_ticket"
+      ]
+    },
+    "clevos-voice-assistant-staging": {
+      "authority": "relay-gateway",
+      "authentication": "passkey-approval",
+      "issuer": "https://music-stage.pub1.relaygateway.net/mcp",
+      "endpoint": "https://music-stage.pub1.relaygateway.net/api/mcp/clevos-si-staging",
+      "subject": "service:clevos-voice-assistant-staging",
+      "label": "ClevOS Voice Assistant staging",
+      "audience": "clevos-si-staging",
+      "branch": "assistant-smoke",
+      "scope": "si.staging.smoke.write",
+      "tools": [
+        "record_assistant_smoke"
+      ],
+      "allowed_accounts": [
+        "clevertree"
       ]
     }
   }

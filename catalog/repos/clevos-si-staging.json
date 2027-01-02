@@ -1,0 +1,24 @@
+{
+  "schema": "relay.catalog-repo.v1",
+  "repo": "clevos-si-staging",
+  "description": "Private synthetic fixture repository for the ClevOS Voice Assistant staging grant.",
+  "tier": "hosted",
+  "forge_url": "https://gitlab.com/clevertree/clevos-si-staging.git",
+  "relay_root_commit": "b3c397fcd2edf0a05df1403ba1d56aa1cb5bf47e",
+  "publish_branch": "assistant-smoke",
+  "publish_origin": "music-stage.pub1.relaygateway.net",
+  "access": {
+    "read": "writers",
+    "owners": [
+      "clevertree"
+    ],
+    "writers": []
+  },
+  "signing_keys_source": "repo",
+  "limits": {
+    "allow_binary_files": false,
+    "max_file_count": 32,
+    "max_repo_bytes": 65536,
+    "max_file_bytes": 8192
+  }
+}
